@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al-Fajar Education Academy - School Management</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f1f5f4;color:#1f2937}
+header{background:#14532d;color:#fff;padding:14px 20px;font-size:19px;font-weight:600}
+.wrap{display:flex;min-height:calc(100vh - 55px)}
+nav{width:200px;background:#0f2e1d;padding:10px 0}
+nav button{display:block;width:100%;background:none;border:0;color:#d1fae5;text-align:left;padding:12px 20px;font-size:15px;cursor:pointer}
+nav button.on,nav button:hover{background:#166534;color:#fff}
+main{flex:1;padding:20px;min-width:0}
+.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px #0002}
+.stats{display:flex;flex-wrap:wrap;gap:14px}
+.stats .card{flex:1;min-width:160px}
+.stats b{display:block;font-size:28px;color:#14532d}
+input,select{padding:9px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;margin:4px}
+.btn{background:#166534;color:#fff;border:0;border-radius:6px;padding:9px 16px;margin:4px;cursor:pointer}
+.btn.gray{background:#64748b}.btn.red{background:#b91c1c}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left;white-space:nowrap}
+th{background:#ecfdf5}
+@media(max-width:700px){.wrap{display:block}nav{width:auto;display:flex;overflow-x:auto;padding:0}nav button{white-space:nowrap}}
+.stats .card{transition:transform .25s,box-shadow .25s;border-bottom:5px solid #166534}
+.stats .card:hover{transform:perspective(600px) rotateX(10deg) rotateY(-8deg) translateY(-6px);box-shadow:8px 14px 22px #0003}
+.btn{box-shadow:0 4px 0 #0005}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0005}
+header{display:flex;align-items:center;gap:16px}
+.scene{width:30px;height:30px;perspective:200px;flex:none}
+.cube{width:30px;height:30px;position:relative;transform-style:preserve-3d;animation:spin 8s linear infinite}
+.cube i{position:absolute;inset:0;background:#22c55e;border:1px solid #fff;font:bold 12px/28px Arial;text-align:center;color:#fff;transform:rotateY(var(--r)) translateZ(15px)}
+@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.cube{animation:none}}
+.paper{max-width:520px;border:2px solid #14532d;padding:20px;border-radius:8px;background:#fff}
+@media print{nav,.noprint,.scene{display:none}body{background:#fff}.card{box-shadow:none}header{color:#000;background:#fff;justify-content:center}}
+</style>
+</head>
+<body>
+<header><div class="scene"><div class="cube"><i style="--r:0deg">AF</i><i style="--r:90deg">AF</i><i style="--r:180deg">AF</i><i style="--r:270deg">AF</i></div></div>Al-Fajar Education Academy Akhunkalay</header>
+<div id="login" class="card" style="max-width:340px;margin:40px auto;display:none">
+  <h2>Staff Login</h2>
+  <form id="loginForm">
+    <input id="email" type="email" placeholder="Email" required style="width:95%">
+    <input id="password" type="password" placeholder="Password" required style="width:95%">
+    <button class="btn">Login</button>
+  </form>
+</div>
+<p id="status" style="text-align:center">Loading...</p>
+<div class="wrap" id="app" style="display:none">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ---------- Data ----------
+firebase.initializeApp({
+  apiKey: "AIzaSyDEYLYnRE0Dn_qzmJ87dp5dYQ7sMuifs68",
+  authDomain: "al-fajar-fd536.firebaseapp.com",
+  projectId: "al-fajar-fd536",
+  storageBucket: "al-fajar-fd536.firebasestorage.app",
+  messagingSenderId: "445115534806",
+  appId: "1:445115534806:web:06439baba8696afecf6877"
+});
+const auth = firebase.auth(), store = firebase.firestore();
+const KEYS = ['students','staff','attendance','fees','marks'];
+const db = {};
+KEYS.forEach(k => db[k] = []);
+let role = '', current = 'Dashboard', refresh = () => {}, stops = [];
+const fail = e => alert('Could not save or load: ' + e.message);
+const newId = k => store.collection(k).doc().id;
+function put(k, item){
+  const {id, ...data} = item;
+  store.collection(k).doc(id).set(data).catch(fail);
+}
+const today = () => new Date().toLocaleDateString('en-CA');
+
+// ---------- Modules: [key, label, type] ----------
+const MODULES = {
+  students: {title:'Students', fields:[['roll','Admission No'],['name','Student Name'],['father','Father Name'],['cls','Class'],['phone','Phone','tel'],['fee','Monthly Fee','number']]},
+  staff:    {title:'Staff', fields:[['name','Name'],['post','Designation'],['phone','Phone','tel'],['joined','Joining Date','date']]},
+  fees:     {title:'Fees', fields:[['roll','Student','student'],['month','Month','month'],['amount','Amount Paid','number'],['date','Payment Date','date']]},
+  marks:    {title:'Exams', fields:[['roll','Student','student'],['exam','Exam Name'],['subject','Subject'],['got','Marks Obtained','number'],['total','Total Marks','number']]}
+};
+const PAGES = {
+  admin: ['Dashboard','Students','Staff','Attendance','Fees','Fee Dues','Exams','Report Card','Backup'],
+  teacher: ['Dashboard','Students','Attendance','Exams','Report Card']
+};
+
+// ---------- Helpers ----------
+function el(tag, props = {}, ...kids){
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+}
+const studentName = roll => {
+  const s = db.students.find(x => x.roll === roll);
+  return s ? s.name + ' (' + roll + ')' : roll;
+};
+function table(heads, rows){
+  return el('div', {className:'scroll'}, el('table', {},
+    el('thead', {}, el('tr', {}, ...heads.map(h => el('th', {textContent:h})))),
+    el('tbody', {}, ...rows.map(r => el('tr', {}, ...r.map(c => el('td', {}, c)))))));
+}
+const card = (...kids) => el('div', {className:'card'}, ...kids);
+const button = (text, onclick, cls = '') => el('button', {type:'button', className:'btn ' + cls, textContent:text, onclick});
+
+// ---------- Generic add / edit / delete page ----------
+function crud(key){
+  const {title, fields} = MODULES[key];
+  let editing = null;
+  const inputs = {};
+  const form = el('form', {className:'noprint'});
+  fields.forEach(([f, label, type = 'text']) => {
+    let input;
+    if (type === 'student'){
+      input = el('select', {required:true}, el('option', {value:'', textContent:'Select student'}),
+        ...db.students.map(s => el('option', {value:s.roll, textContent:studentName(s.roll)})));
+    } else {
+      input = el('input', {type, placeholder:label, title:label, required:f !== 'phone'});
+      if (type === 'number') input.min = 0;
+      if (type === 'date') input.value = today();
+    }
+    inputs[f] = input;
+    form.append(type === 'date' || type === 'month' ? el('label', {}, label + ' ', input) : input);
+  });
+  form.append(el('button', {className:'btn', textContent:'Save'}), button('Clear', () => show(title), 'gray'));
+
+  const search = el('input', {placeholder:'Search...', className:'noprint', oninput:draw});
+  const list = el('div');
+
+  form.onsubmit = e => {
+    e.preventDefault();
+    const item = {};
+    fields.forEach(([f]) => item[f] = inputs[f].value.trim());
+    if (key === 'students'){
+      if (db.students.some(s => s.id !== editing?.id && s.roll === item.roll)) return alert('This Admission No already exists.');
+      if (editing && editing.roll !== item.roll && used(editing.roll)) return alert('Admission No cannot change because this student has records.');
+    }
+    if (key === 'marks' && Number(item.got) > Number(item.total)) return alert('Obtained marks are more than total marks.');
+    put(key, {...item, id: editing ? editing.id : newId(key)});
+    show(title);
+  };
+
+  function draw(){
+    const q = search.value.toLowerCase();
+    const rows = db[key].map(item => {
+      const cells = fields.map(([f,,type]) => type === 'student' ? studentName(item[f]) : (item[f] || ''));
+      if (key === 'marks') cells.push((item.got / item.total * 100 || 0).toFixed(1) + '%');
+      return {item, cells};
+    }).filter(r => r.cells.join(' ').toLowerCase().includes(q))
+      .map(({item, cells}) => [...cells, el('span', {className:'noprint'},
+        ...(key === 'fees' ? [button('Receipt', () => receipt(item))] : []),
+        button('Edit', () => { editing = item; fields.forEach(([f]) => inputs[f].value = item[f] || ''); scrollTo(0,0); }),
+        button('Delete', () => remove(key, item, title), 'red'))]);
+    const heads = fields.map(f => f[1]);
+    if (key === 'students' && role !== 'admin') rows.forEach(r => r[r.length - 1] = '');
+    if (key === 'marks') heads.push('Percent');
+    list.replaceChildren(table([...heads, ''], rows));
+  }
+
+  refresh = draw;
+  draw();
+  if (key === 'students' && role !== 'admin')
+    return [el('h2', {textContent:title}), card(search, list)];
+  return [el('h2', {textContent:title}), card(form), card(search, button('Print', () => print(), 'noprint'), list)];
+}
+
+const used = roll => ['attendance','fees','marks'].some(k => db[k].some(x => x.roll === roll));
+
+function remove(key, item, title){
+  if (key === 'students' && used(item.roll)) return alert('This student has attendance, fee or exam records, so cannot be deleted.');
+  if (!confirm('Delete this record?')) return;
+  store.collection(key).doc(item.id).delete().catch(fail);
+  show(title);
+}
+
+// ---------- Attendance ----------
+function attendance(){
+  const date = el('input', {type:'date', value:today(), onchange:draw});
+  const classes = [...new Set(db.students.map(s => s.cls))].sort();
+  const cls = el('select', {onchange:draw}, ...classes.map(c => el('option', {value:c, textContent:'Class ' + c})));
+  const list = el('div');
+  function draw(){
+    const rows = db.students.filter(s => s.cls === cls.value).map(s => {
+      const rec = db.attendance.find(a => a.date === date.value && a.roll === s.roll);
+      const pick = el('select', {}, ...['','Present','Absent','Leave'].map(v => el('option', {value:v, textContent:v || 'Not marked'})));
+      pick.value = rec ? rec.status : '';
+      pick.onchange = () => {
+        if (!date.value) return alert('Choose a date first.');
+        put('attendance', {id: date.value + '_' + encodeURIComponent(s.roll), date:date.value, roll:s.roll, status:pick.value});
+      };
+      return [s.roll, s.name, pick];
+    });
+    list.replaceChildren(rows.length ? table(['Adm No','Name','Status'], rows) : el('p', {textContent:'Add students first.'}));
+  }
+  refresh = draw;
+  draw();
+  return [el('h2', {textContent:'Attendance'}), card(date, cls, button('Print', () => print(), 'noprint'), list)];
+}
+
+// ---------- Fee receipt ----------
+function receipt(f){
+  const s = db.students.find(x => x.roll === f.roll) || {};
+  const rows = [['Student', s.name || ''], ['Admission No', f.roll], ['Father', s.father || ''], ['Class', s.cls || ''], ['Month', f.month], ['Payment Date', f.date], ['Amount Paid', Number(f.amount).toLocaleString()]];
+  document.getElementById('main').replaceChildren(
+    el('div', {className:'paper'}, el('h2', {textContent:'Fee Receipt'}), table(['Detail','Value'], rows), el('p', {textContent:'Signature: ____________________'})),
+    button('Print', () => print(), 'noprint'), button('Back', () => show('Fees'), 'noprint gray'));
+}
+
+// ---------- Fee dues ----------
+function dues(){
+  const month = el('input', {type:'month', value:today().slice(0,7), onchange:draw});
+  const list = el('div');
+  function draw(){
+    let total = 0;
+    const rows = [];
+    db.students.forEach(s => {
+      if (!s.fee) return;
+      const paid = db.fees.filter(f => f.roll === s.roll && f.month === month.value).reduce((t,f) => t + Number(f.amount), 0);
+      const due = Number(s.fee) - paid;
+      if (due > 0){ total += due; rows.push([s.roll, s.name, s.cls, s.phone || '', String(paid), String(due)]); }
+    });
+    const missing = db.students.filter(s => !s.fee).length;
+    list.replaceChildren(el('h3', {textContent:'Total due: ' + total.toLocaleString()}),
+      ...(missing ? [el('p', {textContent:missing + ' student(s) have no Monthly Fee set. Edit them in Students.'})] : []),
+      table(['Adm No','Name','Class','Phone','Paid','Due'], rows));
+  }
+  refresh = draw;
+  draw();
+  return [el('h2', {textContent:'Fee Dues'}), card(month, button('Print', () => print(), 'noprint'), list)];
+}
+
+// ---------- Report card ----------
+function report(){
+  const who = el('select', {className:'noprint', onchange:fill}, el('option', {value:'', textContent:'Select student'}),
+    ...db.students.map(s => el('option', {value:s.roll, textContent:studentName(s.roll)})));
+  const exam = el('select', {className:'noprint', onchange:draw});
+  const out = el('div');
+  function fill(){
+    const names = [...new Set(db.marks.filter(m => m.roll === who.value).map(m => m.exam))];
+    exam.replaceChildren(...names.map(n => el('option', {value:n, textContent:n})));
+    draw();
+  }
+  function draw(){
+    const list = db.marks.filter(m => m.roll === who.value && m.exam === exam.value);
+    if (!list.length) return out.replaceChildren(el('p', {textContent:'Choose a student who has marks entered in Exams.'}));
+    const s = db.students.find(x => x.roll === who.value);
+    const got = list.reduce((t,m) => t + Number(m.got), 0);
+    const total = list.reduce((t,m) => t + Number(m.total), 0);
+    out.replaceChildren(el('div', {className:'paper'},
+      el('h2', {textContent:'Report Card - ' + exam.value}),
+      el('p', {textContent:'Name: ' + s.name + ' | Father: ' + s.father + ' | Class: ' + s.cls + ' | Adm No: ' + s.roll}),
+      table(['Subject','Obtained','Total'], list.map(m => [m.subject, m.got, m.total])),
+      el('h3', {textContent:'Total: ' + got + ' / ' + total + ' (' + (got / total * 100 || 0).toFixed(1) + '%)'}),
+      el('p', {textContent:'Class Teacher: ________   Principal: ________'})));
+  }
+  refresh = draw;
+  draw();
+  return [el('h2', {className:'noprint', textContent:'Report Card'}), card(who, exam, button('Print', () => print(), 'noprint'), out)];
+}
+
+// ---------- Dashboard ----------
+function dashboard(){
+  const month = today().slice(0,7);
+  const stat = (label, value) => card(label, el('b', {textContent:value}));
+  const todays = db.attendance.filter(a => a.date === today());
+  refresh = () => show('Dashboard');
+  const cards = [
+    stat('Students', db.students.length),
+    stat('Staff', db.staff.length),
+    stat('Present today', todays.filter(a => a.status === 'Present').length),
+    stat('Absent today', todays.filter(a => a.status === 'Absent').length),
+    stat('Fees paid this month', db.fees.filter(f => f.date.startsWith(month)).reduce((t,f) => t + Number(f.amount), 0).toLocaleString())];
+  const visible = role === 'admin' ? cards : [cards[0], cards[2], cards[3]];
+  return [el('h2', {textContent:'Dashboard'}), el('div', {className:'stats'}, ...visible)];
+}
+
+// ---------- Backup ----------
+function backup(){
+  const download = () => {
+    const a = el('a', {href:URL.createObjectURL(new Blob([JSON.stringify(db)], {type:'application/json'})), download:'school-backup-' + today() + '.json'});
+    a.click();
+  };
+  const file = el('input', {type:'file', accept:'.json'});
+  file.onchange = async () => {
+    try {
+      const data = JSON.parse(await file.files[0].text());
+      if (!KEYS.every(k => Array.isArray(data[k]))) throw new Error();
+      if (!confirm('Add the records in this backup to the school database?')) return;
+      KEYS.forEach(k => data[k].forEach(x => put(k, {...x, id: x.id || (k === 'attendance'
+        ? x.date + '_' + encodeURIComponent(x.roll)
+        : encodeURIComponent(k === 'students' ? x.roll : Object.values(x).join('|')).slice(0, 300))})));
+      show('Dashboard');
+    } catch { alert('This is not a valid backup file.'); }
+  };
+  return [el('h2', {textContent:'Backup'}), card(el('p', {textContent:'Download a backup every week and keep it on a USB drive.'}), button('Download Backup', download)), card(el('p', {textContent:'Restore from a backup file:'}), file)];
+}
+
+// ---------- Navigation ----------
+const $ = id => document.getElementById(id);
+function show(page){
+  const views = {Dashboard:dashboard, Students:() => crud('students'), Staff:() => crud('staff'), Attendance:attendance, Fees:() => crud('fees'), Exams:() => crud('marks'), 'Fee Dues':dues, 'Report Card':report, Backup:backup};
+  current = page;
+  refresh = () => {};
+  $('main').replaceChildren(...views[page]());
+  $('nav').replaceChildren(...PAGES[role].map(p => el('button', {textContent:p, className:p === page ? 'on' : '', onclick:() => show(p)})),
+    el('button', {textContent:'Logout', onclick:() => auth.signOut().then(() => location.reload())}));
+}
+
+// ---------- Login ----------
+function screen(name, message = ''){
+  $('login').style.display = name === 'login' ? '' : 'none';
+  $('app').style.display = name === 'app' ? '' : 'none';
+  $('status').textContent = message;
+}
+$('loginForm').onsubmit = e => {
+  e.preventDefault();
+  screen('login', 'Signing in...');
+  auth.signInWithEmailAndPassword($('email').value.trim(), $('password').value)
+    .catch(() => screen('login', 'Login failed. Check email, password and internet.'));
+};
+auth.onAuthStateChanged(async user => {
+  stops.forEach(stop => stop());
+  stops = [];
+  KEYS.forEach(k => db[k] = []);
+  if (!user) return screen('login');
+  screen('', 'Loading school data...');
+  try {
+    const profile = await store.collection('users').doc(user.uid).get();
+    role = profile.exists ? profile.data().role : '';
+    if (!PAGES[role]){
+      await auth.signOut();
+      return screen('login', 'This account has not been approved by the admin.');
+    }
+    const keys = role === 'admin' ? KEYS : ['students','attendance','marks'];
+    await Promise.all(keys.map(k => new Promise((resolve, reject) => {
+      let first = true;
+      stops.push(store.collection(k).onSnapshot(snap => {
+        db[k] = snap.docs.map(d => ({id:d.id, ...d.data()}));
+        if (first){ first = false; resolve(); } else refresh();
+      }, reject));
+    })));
+    screen('app');
+    show('Dashboard');
+  } catch (err) {
+    screen('login', 'Could not load data: ' + err.message);
+  }
+});
+</script>
+</body>
+</html>
