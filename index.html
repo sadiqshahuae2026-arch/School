@@ -3,61 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Al-Fajar Education Academy - School Management</title>
+<title>AL-FAJAR SMIS</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f1f5f4;color:#1f2937}
-header{background:#14532d;color:#fff;padding:14px 20px;font-size:19px;font-weight:600}
-.wrap{display:flex;min-height:calc(100vh - 55px)}
-nav{width:200px;background:#0f2e1d;padding:10px 0}
-nav button{display:block;width:100%;background:none;border:0;color:#d1fae5;text-align:left;padding:12px 20px;font-size:15px;cursor:pointer}
-nav button.on,nav button:hover{background:#166534;color:#fff}
-main{flex:1;padding:20px;min-width:0}
-.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px #0002}
-.stats{display:flex;flex-wrap:wrap;gap:14px}
-.stats .card{flex:1;min-width:160px}
-.stats b{display:block;font-size:28px;color:#14532d}
-input,select{padding:9px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;margin:4px}
-.btn{background:#166534;color:#fff;border:0;border-radius:6px;padding:9px 16px;margin:4px;cursor:pointer}
-.btn.gray{background:#64748b}.btn.red{background:#b91c1c}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-th,td{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left;white-space:nowrap}
-th{background:#ecfdf5}
-@media(max-width:700px){.wrap{display:block}nav{width:auto;display:flex;overflow-x:auto;padding:0}nav button{white-space:nowrap}}
-.stats .card{transition:transform .25s,box-shadow .25s;border-bottom:5px solid #166534}
-.stats .card:hover{transform:perspective(600px) rotateX(10deg) rotateY(-8deg) translateY(-6px);box-shadow:8px 14px 22px #0003}
-.btn{box-shadow:0 4px 0 #0005}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0005}
-header{display:flex;align-items:center;gap:16px}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:#1e293b;min-height:100vh;background:linear-gradient(135deg,#dbeafe,#fff 55%,#e0f2fe) fixed}
+header{display:flex;align-items:center;gap:14px;padding:12px 16px;color:#fff;font-size:18px;font-weight:600;background:linear-gradient(90deg,#172554,#1d4ed8)}
+.logo{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:50%;padding:3px;flex:none}
 .scene{width:30px;height:30px;perspective:200px;flex:none}
 .cube{width:30px;height:30px;position:relative;transform-style:preserve-3d;animation:spin 8s linear infinite}
-.cube i{position:absolute;inset:0;background:#22c55e;border:1px solid #fff;font:bold 12px/28px Arial;text-align:center;color:#fff;transform:rotateY(var(--r)) translateZ(15px)}
+.cube i{position:absolute;inset:0;background:#3b82f6;border:1px solid #fff;font:bold 12px/28px Arial;text-align:center;transform:rotateY(var(--r)) translateZ(15px)}
 @keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
-@media (prefers-reduced-motion:reduce){.cube{animation:none}}
-.paper{max-width:520px;border:2px solid #14532d;padding:20px;border-radius:8px;background:#fff}
-@media print{nav,.noprint,.scene{display:none}body{background:#fff}.card{box-shadow:none}header{color:#000;background:#fff;justify-content:center}}
+.wrap{display:flex;align-items:flex-start}
+nav{width:200px;flex:none;background:#172554;padding:8px 0;align-self:stretch;min-height:100vh}
+nav button{display:block;width:100%;background:none;border:0;color:#dbeafe;text-align:left;padding:10px 18px;font-size:15px;cursor:pointer}
+nav button.on,nav button:hover{background:#1d4ed8;color:#fff}
+#menu{display:none;margin:10px}
+main{flex:1;padding:18px;min-width:0}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 2px 10px #1e3a8a1f}
+.stats{display:flex;flex-wrap:wrap;gap:12px}
+.stats .card{flex:1;min-width:140px;border-bottom:5px solid #1d4ed8;transition:transform .25s}
+.stats .card:hover{transform:perspective(600px) rotateX(10deg) rotateY(-8deg) translateY(-5px)}
+.stats b{display:block;font-size:26px;color:#1d4ed8}
+input,select,textarea{padding:9px;border:1px solid #cbd5e1;border-radius:6px;font:14px Arial;margin:4px;max-width:100%}
+.btn{background:#1d4ed8;color:#fff;border:0;border-radius:6px;padding:9px 14px;margin:4px;cursor:pointer;box-shadow:0 3px 0 #0004}
+.btn:active{transform:translateY(2px)}
+.btn.gray{background:#64748b}.btn.red{background:#b91c1c}
+.link{background:none;border:0;color:#1d4ed8;text-decoration:underline;cursor:pointer;margin-top:10px}
+form.noprint{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px;align-items:end}
+form.noprint>*{width:calc(100% - 8px);min-width:0}
+form.noprint label{display:flex;flex-direction:column;font-size:12px;width:100%}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid #e2e8f0;padding:8px;text-align:left;white-space:nowrap}
+th{background:#eff6ff}
+.paper{background:#fff;max-width:620px;border:3px double #1d4ed8;border-radius:8px;padding:20px;margin-bottom:12px;line-height:1.6}
+.biglogo{display:block;width:100px;height:100px;object-fit:contain;margin:0 auto 6px}
+.center{text-align:center}
+#login{max-width:340px;margin:36px auto;text-align:center;border-top:6px solid #1d4ed8}
+#login input{width:95%}
+nav h4{color:#93c5fd;margin:12px 18px 4px;font-size:11px;text-transform:uppercase;grid-column:1/-1}
+.idgrid{display:flex;flex-wrap:wrap;gap:10px}
+.idcard{width:250px;background:#fff;border:2px solid #1d4ed8;border-radius:10px;padding:10px;text-align:center;font-size:13px;break-inside:avoid}
+.idcard .biglogo{width:45px;height:45px}
+.dmc{break-inside:avoid;break-after:page}
+.dmc:last-child{break-after:auto}
+.dmc table th,.dmc table td{border:1px solid #94a3b8;white-space:normal}
+@media(max-width:700px){.wrap{display:block}#menu{display:inline-block}nav{display:none;width:auto;min-height:0}nav.open{display:grid;grid-template-columns:1fr 1fr}main{padding:12px}}
+@media print{header,nav,.noprint,#menu{display:none!important}body{background:#fff}.card{box-shadow:none;padding:0}}
+@media(prefers-reduced-motion:reduce){.cube{animation:none}}
+body{background:#f4f6f9;color:#111827;font-family:Arial,sans-serif}
+header{background:#111827;justify-content:center;text-align:center}
+nav{width:250px;background:#1f2937;padding-top:16px}
+nav .brand{color:#fff;text-align:center;font-size:24px;font-weight:700;padding:6px 10px 14px;grid-column:1/-1}
+nav button{color:#fff;padding:11px 20px}
+nav button.on,nav button:hover{background:#374151}
+nav h4{color:#9ca3af}
+main{padding:20px}
+.card{border-radius:10px;box-shadow:0 2px 5px #0000001a}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-bottom:16px}
+.stats .card{border:0;text-align:center;display:flex;flex-direction:column-reverse;gap:6px;margin:0}
+.stats b{font-size:28px;color:#111827}
+table th,table td{border:1px solid #ddd}
+th{background:#e5e7eb}
+.btn{background:#374151}.btn.gray{background:#6b7280}.btn.red{background:#b91c1c}
+#status:empty{display:none}
+#menu{background:#1f2937}
+@media(min-width:701px){nav{position:sticky;top:0;height:100vh;overflow-y:auto;min-height:0;align-self:flex-start}}
+@media print{body{background:#fff}}
 </style>
 </head>
 <body>
-<header><div class="scene"><div class="cube"><i style="--r:0deg">AF</i><i style="--r:90deg">AF</i><i style="--r:180deg">AF</i><i style="--r:270deg">AF</i></div></div>Al-Fajar Education Academy Akhunkalay</header>
-<div id="login" class="card" style="max-width:340px;margin:40px auto;display:none">
+<header><img class="logo" src="logo.png" alt="" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><div class="scene"><div class="cube"><i style="--r:0deg">AF</i><i style="--r:90deg">AF</i><i style="--r:180deg">AF</i><i style="--r:270deg">AF</i></div></div><span id="title">Al-Fajar Education Academy Akhunkalay</span></header>
+<div id="login" class="card" style="display:none">
+  <img class="biglogo" src="logo.png" alt="" onerror="this.remove()">
   <h2>Staff Login</h2>
   <form id="loginForm">
-    <input id="email" type="email" placeholder="Email" required style="width:95%">
-    <input id="password" type="password" placeholder="Password" required style="width:95%">
+    <input id="email" type="email" placeholder="Email" required>
+    <input id="password" type="password" placeholder="Password" required>
     <button class="btn">Login</button>
   </form>
+  <button type="button" class="link" id="forgot">Forgot password?</button>
 </div>
-<p id="status" style="text-align:center">Loading...</p>
-<div class="wrap" id="app" style="display:none">
-  <nav id="nav"></nav>
-  <main id="main"></main>
+<p id="status" class="center">Loading...</p>
+<div id="app" style="display:none">
+  <button id="menu" class="btn">☰ Menu</button>
+  <div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-// ---------- Data ----------
 firebase.initializeApp({
   apiKey: "AIzaSyDEYLYnRE0Dn_qzmJ87dp5dYQ7sMuifs68",
   authDomain: "al-fajar-fd536.firebaseapp.com",
@@ -67,71 +102,136 @@ firebase.initializeApp({
   appId: "1:445115534806:web:06439baba8696afecf6877"
 });
 const auth = firebase.auth(), store = firebase.firestore();
-const KEYS = ['students','staff','attendance','fees','marks'];
+
+// ---------- Roles (must match the Firebase rules) ----------
+const KEYS = ['students','enquiries','attendance','staff','staffatt','leaves','payroll','fees','expenses','suppliers','inventory','marks','datesheet','timetable','homework','library','transport','hostel','discipline','alumni','events','notices','settings','audit'];
+const COMMON = ['events','notices','settings'];
+const READ = {
+  admin: KEYS, principal: KEYS,
+  accountant: ['students','staff','fees','expenses','payroll','suppliers','inventory',...COMMON],
+  teacher: ['students','attendance','marks','datesheet','timetable','homework',...COMMON],
+  hr: ['staff','staffatt','leaves','payroll',...COMMON],
+  librarian: ['students','library',...COMMON],
+  transport: ['students','transport',...COMMON],
+  reception: ['students','enquiries',...COMMON]
+};
+const WRITE = {
+  admin: KEYS.filter(k => k !== 'audit'), principal: [],
+  accountant: ['fees','expenses','payroll','suppliers','inventory'],
+  teacher: ['attendance','marks','homework'],
+  hr: ['staff','staffatt','leaves','payroll'],
+  librarian: ['library'], transport: ['transport'], reception: ['enquiries']
+};
+
+// ---------- State and helpers ----------
 const db = {};
 KEYS.forEach(k => db[k] = []);
 let role = '', current = 'Dashboard', refresh = () => {}, stops = [];
-const fail = e => alert('Could not save or load: ' + e.message);
-const newId = k => store.collection(k).doc().id;
-function put(k, item){
-  const {id, ...data} = item;
-  store.collection(k).doc(id).set(data).catch(fail);
-}
+const $ = id => document.getElementById(id);
 const today = () => new Date().toLocaleDateString('en-CA');
-
-// ---------- Modules: [key, label, type] ----------
-const MODULES = {
-  students: {title:'Students', fields:[['roll','Admission No'],['name','Student Name'],['father','Father Name'],['cls','Class'],['phone','Phone','tel'],['fee','Monthly Fee','number']]},
-  staff:    {title:'Staff', fields:[['name','Name'],['post','Designation'],['phone','Phone','tel'],['joined','Joining Date','date']]},
-  fees:     {title:'Fees', fields:[['roll','Student','student'],['month','Month','month'],['amount','Amount Paid','number'],['date','Payment Date','date']]},
-  marks:    {title:'Exams', fields:[['roll','Student','student'],['exam','Exam Name'],['subject','Subject'],['got','Marks Obtained','number'],['total','Total Marks','number']]}
+const canRead = k => READ[role].includes(k);
+const canWrite = k => WRITE[role].includes(k);
+const newId = k => store.collection(k).doc().id;
+const fail = e => alert('Could not save: ' + e.message);
+function log(action, k, item){
+  if (['attendance','staffatt'].includes(k)) return;
+  store.collection('audit').doc(newId('audit')).set({time:new Date().toISOString(), user:auth.currentUser?.email || '', action, section:k,
+    detail:String(item.name || item.roll || item.staff || item.detail || item.item || item.route || item.id)}).catch(() => {});
+}
+function put(k, item){ const {id, ...data} = item; store.collection(k).doc(id).set(data).then(() => log('saved', k, item)).catch(fail); }
+const drop = (k, id) => { const item = db[k].find(x => x.id === id) || {id}; store.collection(k).doc(id).delete().then(() => log('deleted', k, item)).catch(fail); };
+const whatsapp = (phone, text) => {
+  let n = String(phone || '').replace(/\D/g, '');
+  if (n.startsWith('00')) n = n.slice(2); else if (n.startsWith('0')) n = '92' + n.slice(1);
+  return n ? el('a', {href:'https://wa.me/' + n + '?text=' + encodeURIComponent(text), target:'_blank', rel:'noopener', className:'noprint', textContent:'WhatsApp'}) : '-';
 };
-const PAGES = {
-  admin: ['Dashboard','Students','Staff','Attendance','Fees','Fee Dues','Exams','Report Card','Backup'],
-  teacher: ['Dashboard','Students','Attendance','Exams','Report Card']
-};
+const netPay = x => num(x.basic) + num(x.allowance) + num(x.overtime) - num(x.deduction) - num(x.advance);
+const num = v => Number(v) || 0;
+const sum = (list, f) => list.reduce((t, x) => t + num(x[f]), 0);
+const money = v => 'Rs ' + num(v).toLocaleString('en-PK');
+const active = () => db.students.filter(s => !s.status || s.status === 'Active');
+const classOf = s => s.cls + (s.section ? '-' + s.section : '');
+const classes = () => [...new Set(active().map(classOf))].sort((a, b) => a.localeCompare(b, undefined, {numeric:true}));
+const student = roll => db.students.find(s => s.roll === roll);
+const studentName = roll => student(roll) ? student(roll).name + ' (' + roll + ')' : roll;
+const school = () => ({name:'Al-Fajar Education Academy Akhunkalay', address:'', phone:'', year:'', passMark:'40', feeStart:'', lateFine:'', dueDay:'10', ...db.settings[0]});
 
-// ---------- Helpers ----------
 function el(tag, props = {}, ...kids){
   const e = Object.assign(document.createElement(tag), props);
   e.append(...kids);
   return e;
 }
-const studentName = roll => {
-  const s = db.students.find(x => x.roll === roll);
-  return s ? s.name + ' (' + roll + ')' : roll;
-};
-function table(heads, rows){
-  return el('div', {className:'scroll'}, el('table', {},
-    el('thead', {}, el('tr', {}, ...heads.map(h => el('th', {textContent:h})))),
-    el('tbody', {}, ...rows.map(r => el('tr', {}, ...r.map(c => el('td', {}, c)))))));
-}
-const card = (...kids) => el('div', {className:'card'}, ...kids);
+const card = (...k) => el('div', {className:'card'}, ...k);
+const h2 = t => el('h2', {textContent:t, className:'noprint'});
+const h3 = t => el('h3', {textContent:t});
+const p = t => el('p', {textContent:t});
 const button = (text, onclick, cls = '') => el('button', {type:'button', className:'btn ' + cls, textContent:text, onclick});
+const printButton = () => button('Print / Save PDF', () => print(), 'noprint');
+const options = (values, first) => [...(first ? [el('option', {value:'', textContent:first})] : []), ...values.map(v => el('option', {value:v, textContent:v}))];
+const studentSelect = (list, onchange) => el('select', {className:'noprint', onchange}, el('option', {value:'', textContent:'Select student'}),
+  ...list.map(s => el('option', {value:s.roll, textContent:studentName(s.roll) + ' - ' + classOf(s)})));
+const table = (heads, rows) => el('div', {className:'scroll'}, el('table', {},
+  el('thead', {}, el('tr', {}, ...heads.map(h => el('th', {textContent:h})))),
+  el('tbody', {}, ...rows.map(r => el('tr', {}, ...r.map(c => el('td', {}, c)))))));
+const letterhead = title => el('div', {className:'center'},
+  el('img', {className:'biglogo', src:'logo.png', alt:'', onerror(){ this.remove(); }}),
+  el('h2', {textContent:school().name}), p([school().address, school().phone].filter(Boolean).join(' | ')), h3(title));
+function csv(name, heads, rows){
+  const cell = v => { v = String(v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const text = '\ufeff' + [heads, ...rows].map(r => r.map(cell).join(',')).join('\n');
+  el('a', {href:URL.createObjectURL(new Blob([text], {type:'text/csv'})), download:name + '.csv'}).click();
+}
 
-// ---------- Generic add / edit / delete page ----------
-function crud(key){
+// ---------- Registers: [field, label, type, choices] ; a * on the label means required ----------
+const MODULES = {
+  students: {title:'Students', fields:[['roll','Admission No*'],['name','Student Name*'],['father','Father Name*'],['cls','Class*'],['section','Section'],['rollNo','Roll No'],['house','House'],
+    ['gender','Gender','select',['Male','Female']],['dob','Date of Birth','date'],['bform','B-Form No'],['phone','Guardian Phone','tel'],['address','Address'],['previous','Previous School'],
+    ['admitted','Admission Date','date'],['fee','Monthly Fee','number'],['discount','Monthly Discount','number'],['route','Transport Route'],['photo','Photo','photo'],['status','Status','select',['Active','Left','Transferred','Graduated']],['notes','Notes']]},
+  enquiries: {title:'Admissions', fields:[['date','Enquiry Date*','date'],['name','Child Name*'],['father','Father Name*'],['phone','Phone*','tel'],['cls','Class Wanted*'],['test','Test / Interview Result'],['score','Test Score','number'],['documents','Documents','select',['Pending','Complete']],['status','Status','select',['New','Follow-up','Test Passed','Admitted','Rejected']],['notes','Notes']]},
+  staff: {title:'Staff', fields:[['name','Name*'],['post','Designation*'],['phone','Phone','tel'],['qualification','Qualification'],['joined','Joining Date','date'],['salary','Monthly Salary','number'],['subjects','Classes / Subjects'],['status','Status','select',['Active','Left']]]},
+  fees: {title:'Fees', fields:[['roll','Student*','student'],['kind','Fee Type','select',['Tuition','Admission','Annual','Examination','Transport','Fine','Other']],['month','Month*','month'],['amount','Amount Paid*','number'],['date','Payment Date*','date'],['method','Method','select',['Cash','Bank','Online']]]},
+  expenses: {title:'Expenses', fields:[['date','Date*','date'],['category','Category','select',['Salary','Rent','Utilities','Stationery','Maintenance','Transport','Other']],['detail','Detail*'],['amount','Amount*','number']]},
+  marks: {title:'Marks List', fields:[['roll','Student*','student'],['exam','Exam*'],['subject','Subject*'],['got','Obtained*','number'],['total','Total*','number']]},
+  timetable: {title:'Timetable', fields:[['cls','Class*'],['day','Day','select',['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']],['period','Period*','number'],['subject','Subject*'],['teacher','Teacher*'],['time','Time'],['room','Room']]},
+  homework: {title:'Homework', fields:[['cls','Class*'],['subject','Subject*'],['task','Homework*'],['date','Given On*','date'],['due','Due Date','date']]},
+  library: {title:'Library', fields:[['book','Book*'],['author','Author'],['roll','Issued To*','student'],['issued','Issue Date*','date'],['due','Due Date','date'],['returned','Returned On','date'],['fine','Fine','number']]},
+  transport: {title:'Transport', fields:[['route','Route*'],['vehicle','Vehicle No*'],['driver','Driver*'],['phone','Driver Phone','tel'],['capacity','Seats','number'],['fee','Monthly Fee','number'],['stops','Stops']]},
+  events: {title:'Events & Holidays', fields:[['date','Date*','date'],['name','Event*'],['type','Type','select',['Holiday','Exam','Meeting','Sports','Function','Other']],['detail','Details']]},
+  leaves: {title:'Leave', fields:[['staff','Staff*','staff'],['type','Type','select',['Casual','Sick','Annual','Unpaid']],['date','From*','date'],['to','To*','date'],['detail','Reason'],['status','Status','select',['Pending','Approved','Rejected']]]},
+  payroll: {title:'Payroll', fields:[['staff','Staff*','staff'],['month','Month*','month'],['basic','Basic Salary*','number'],['allowance','Allowances','number'],['overtime','Overtime','number'],['deduction','Deductions','number'],['advance','Advance / Loan','number'],['status','Status','select',['Unpaid','Approved','Paid']]]},
+  suppliers: {title:'Suppliers', fields:[['name','Supplier*'],['phone','Phone','tel'],['address','Address'],['detail','Supplies']]},
+  inventory: {title:'Inventory', fields:[['item','Item*'],['category','Category','select',['Stationery','Furniture','Electronics','Sports','Books','Other']],['qty','Quantity*','number'],['min','Minimum Stock','number'],['cost','Unit Cost','number'],['supplier','Supplier'],['assigned','Assigned To'],['condition','Condition','select',['Good','Needs Repair','Disposed']]]},
+  datesheet: {title:'Date Sheet', fields:[['exam','Exam*'],['cls','Class*'],['subject','Subject*'],['date','Date*','date'],['time','Time'],['room','Room']]},
+  discipline: {title:'Welfare & Discipline', fields:[['roll','Student*','student'],['date','Date*','date'],['type','Type','select',['Behaviour','Counselling','Parent Meeting','Award','Activity']],['detail','Details*'],['action','Action Taken']]},
+  hostel: {title:'Hostel', fields:[['roll','Student*','student'],['room','Room*'],['bed','Bed'],['warden','Warden'],['fee','Hostel Fee','number'],['outpass','Out-pass / Leave']]},
+  alumni: {title:'Alumni', fields:[['name','Name*'],['year','Passing Year*','number'],['phone','Phone','tel'],['occupation','Occupation'],['notes','Notes']]},
+  notices: {title:'Notices', fields:[['date','Date*','date'],['name','Heading*'],['detail','Message*']]}
+};
+
+function register(key, prefill){
   const {title, fields} = MODULES[key];
+  const columns = fields.filter(f => f[2] !== 'photo');
+  const heads = columns.map(f => f[1].replace('*', ''));
   let editing = null;
   const inputs = {};
   const form = el('form', {className:'noprint'});
-  fields.forEach(([f, label, type = 'text']) => {
+  const blank = () => fields.forEach(([f,, type, choices]) => inputs[f].value = type === 'date' && ['date','admitted','issued'].includes(f) ? today() : type === 'select' ? choices[0] : '');
+  fields.forEach(([f, label, type = 'text', choices]) => {
+    const required = label.endsWith('*'), hint = label.replace('*', '');
     let input;
-    if (type === 'student'){
-      input = el('select', {required:true}, el('option', {value:'', textContent:'Select student'}),
-        ...db.students.map(s => el('option', {value:s.roll, textContent:studentName(s.roll)})));
-    } else {
-      input = el('input', {type, placeholder:label, title:label, required:f !== 'phone'});
-      if (type === 'number') input.min = 0;
-      if (type === 'date') input.value = today();
-    }
+    if (type === 'student') input = studentSelect(db.students);
+    else if (type === 'staff') input = el('select', {}, ...options([...new Set(db.staff.map(x => x.name))], 'Select staff'));
+    else if (type === 'photo') input = el('input', {type:'hidden'});
+    else if (type === 'select') input = el('select', {}, ...options(choices));
+    else input = el('input', {type, placeholder:hint, ...(type === 'number' ? {min:0, step:'any'} : {})});
+    input.required = required;
+    input.title = hint;
     inputs[f] = input;
-    form.append(type === 'date' || type === 'month' ? el('label', {}, label + ' ', input) : input);
+    form.append(type === 'photo' ? photoPicker(input) : ['date','month','select'].includes(type) ? el('label', {}, hint + ' ', input) : input);
   });
-  form.append(el('button', {className:'btn', textContent:'Save'}), button('Clear', () => show(title), 'gray'));
-
-  const search = el('input', {placeholder:'Search...', className:'noprint', oninput:draw});
-  const list = el('div');
+  blank();
+  const clear = () => { editing = null; blank(); };
+  form.append(el('button', {className:'btn', textContent:'Save'}), button('Clear', clear, 'gray'));
 
   form.onsubmit = e => {
     e.preventDefault();
@@ -141,176 +241,666 @@ function crud(key){
       if (db.students.some(s => s.id !== editing?.id && s.roll === item.roll)) return alert('This Admission No already exists.');
       if (editing && editing.roll !== item.roll && used(editing.roll)) return alert('Admission No cannot change because this student has records.');
     }
-    if (key === 'marks' && Number(item.got) > Number(item.total)) return alert('Obtained marks are more than total marks.');
-    put(key, {...item, id: editing ? editing.id : newId(key)});
-    show(title);
+    if (key === 'marks' && num(item.got) > num(item.total)) return alert('Obtained marks are more than total marks.');
+    if (key === 'timetable'){
+      const clash = db.timetable.find(t => t.id !== editing?.id && t.day === item.day && num(t.period) === num(item.period) &&
+        ['cls','teacher','room'].some(f => item[f] && String(t[f]).toLowerCase() === item[f].toLowerCase()));
+      if (clash) return alert('Clash: class, teacher or room is already booked (' + clash.cls + ', ' + clash.subject + ', ' + clash.teacher + ').');
+    }
+    put(key, {...editing, ...item, id: editing ? editing.id : newId(key)});
+    clear();
   };
 
+  const search = el('input', {placeholder:'Search...', className:'noprint', oninput:() => draw()});
+  const list = el('div');
+  let shown = [];
   function draw(){
     const q = search.value.toLowerCase();
-    const rows = db[key].map(item => {
-      const cells = fields.map(([f,,type]) => type === 'student' ? studentName(item[f]) : (item[f] || ''));
-      if (key === 'marks') cells.push((item.got / item.total * 100 || 0).toFixed(1) + '%');
-      return {item, cells};
-    }).filter(r => r.cells.join(' ').toLowerCase().includes(q))
-      .map(({item, cells}) => [...cells, el('span', {className:'noprint'},
-        ...(key === 'fees' ? [button('Receipt', () => receipt(item))] : []),
-        button('Edit', () => { editing = item; fields.forEach(([f]) => inputs[f].value = item[f] || ''); scrollTo(0,0); }),
-        button('Delete', () => remove(key, item, title), 'red'))]);
-    const heads = fields.map(f => f[1]);
-    if (key === 'students' && role !== 'admin') rows.forEach(r => r[r.length - 1] = '');
-    if (key === 'marks') heads.push('Percent');
-    list.replaceChildren(table([...heads, ''], rows));
+    shown = db[key].map(item => ({item, cells: columns.map(([f,, type]) => type === 'student' ? studentName(item[f]) : (item[f] || ''))}))
+      .filter(r => r.cells.join(' ').toLowerCase().includes(q))
+      .sort((a, b) => key === 'timetable' ? (a.item.cls + a.item.day).localeCompare(b.item.cls + b.item.day) || num(a.item.period) - num(b.item.period) : 0);
+    const rows = shown.map(({item, cells}) => {
+      const actions = el('span', {className:'noprint'});
+      if (key === 'students') actions.append(button('Profile', () => profile(item)));
+      if (key === 'fees') actions.append(button('Receipt', () => receipt(item)));
+      if (key === 'enquiries' && canWrite('students') && item.status !== 'Admitted') actions.append(button('Admit', () => admit(item)));
+      if (key === 'payroll') actions.append(el('b', {textContent:'Net ' + money(netPay(item)) + ' '}), button('Payslip', () => payslip(item)));
+      if (key === 'inventory' && num(item.qty) <= num(item.min)) actions.append(el('b', {textContent:'LOW STOCK ', style:'color:#b91c1c'}));
+      if (canWrite(key)) actions.append(
+        button('Edit', () => { editing = item; fields.forEach(([f,, type, choices]) => inputs[f].value = item[f] || (type === 'select' ? choices[0] : '')); scrollTo(0, 0); }),
+        button('Delete', () => remove(key, item), 'red'));
+      return [...cells, actions];
+    });
+    list.replaceChildren(p(shown.length + ' record(s)'), table([...heads, ''], rows));
   }
-
+  if (prefill) Object.entries(prefill).forEach(([f, v]) => { if (inputs[f]) inputs[f].value = v; });
   refresh = draw;
   draw();
-  if (key === 'students' && role !== 'admin')
-    return [el('h2', {textContent:title}), card(search, list)];
-  return [el('h2', {textContent:title}), card(form), card(search, button('Print', () => print(), 'noprint'), list)];
+  return [h2(title), ...(canWrite(key) ? [card(form)] : []), ...(key === 'students' && canWrite(key) ? [promotion(), importer()] : []),
+    card(search, printButton(), button('Excel (CSV)', () => csv(key, heads, shown.map(r => r.cells)), 'noprint'), list)];
 }
 
-const used = roll => ['attendance','fees','marks'].some(k => db[k].some(x => x.roll === roll));
+const used = roll => ['attendance','fees','marks','library','discipline','hostel'].some(k => db[k].some(x => x.roll === roll));
+function remove(key, item){
+  if (key === 'students' && used(item.roll)) return alert('This student has records. Edit the student and set Status to Left instead.');
+  if (confirm('Delete this record?')) drop(key, item.id);
+}
+function admit(q){
+  show('Students', {name:q.name, father:q.father, phone:q.phone, cls:q.cls});
+  alert('Enter the Admission No and fee, then Save. After that, edit the enquiry and set Status to Admitted.');
+}
+function promotion(){
+  const from = el('select', {}, ...options(classes(), 'From class'));
+  const to = el('input', {placeholder:'New class (or Graduated)'});
+  return el('div', {className:'card noprint'}, el('b', {textContent:'Promote a whole class: '}), from, to, button('Promote', () => {
+    const list = active().filter(s => classOf(s) === from.value), next = to.value.trim();
+    if (!list.length || !next) return alert('Choose the class and type the new class.');
+    if (!confirm('Move ' + list.length + ' student(s) from ' + from.value + ' to ' + next + '?')) return;
+    list.forEach(s => put('students', next.toLowerCase() === 'graduated' ? {...s, status:'Graduated'} : {...s, cls:next}));
+    show('Students');
+  }));
+}
 
-function remove(key, item, title){
-  if (key === 'students' && used(item.roll)) return alert('This student has attendance, fee or exam records, so cannot be deleted.');
-  if (!confirm('Delete this record?')) return;
-  store.collection(key).doc(item.id).delete().catch(fail);
-  show(title);
+// ---------- Photo, import, payslip ----------
+function photoPicker(hidden){
+  const file = el('input', {type:'file', accept:'image/*'});
+  file.onchange = () => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = 240 / Math.max(img.width, img.height), c = el('canvas', {width:img.width * scale, height:img.height * scale});
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      hidden.value = c.toDataURL('image/jpeg', 0.7);
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(file.files[0]);
+  };
+  return el('label', {}, 'Photo (needs parent consent)', file, hidden);
+}
+const photo = s => s.photo?.startsWith('data:image/') ? [el('img', {src:s.photo, alt:'Student photo', style:'width:110px;border-radius:8px'})] : [];
+function parseCsv(text){
+  const rows = [[]];
+  let cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (quoted){ if (c !== '"') cell += c; else if (text[i + 1] === '"'){ cell += '"'; i++; } else quoted = false; }
+    else if (c === '"') quoted = true;
+    else if (c === ',' || c === ';'){ rows.at(-1).push(cell.trim()); cell = ''; }
+    else if (c === '\n'){ rows.at(-1).push(cell.trim()); cell = ''; rows.push([]); }
+    else cell += c;
+  }
+  rows.at(-1).push(cell.trim());
+  return rows.filter(r => r.some(Boolean));
+}
+function importStudents(text){
+  const [head, ...rows] = parseCsv(text.replace('\ufeff', ''));
+  const seen = new Set(db.students.map(s => s.roll));
+  const list = rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] || ''])))
+    .filter(s => s.roll && s.name && s.father && s.cls && !seen.has(s.roll) && seen.add(s.roll));
+  if (!list.length) return alert('No new students found. Columns needed: roll, name, father, cls');
+  if (!confirm('Add ' + list.length + ' student(s)? ' + (rows.length - list.length) + ' row(s) will be skipped.')) return;
+  const allowedFields = MODULES.students.fields.map(f => f[0]).filter(f => f !== 'photo');
+  list.forEach(s => put('students', {...Object.fromEntries(allowedFields.filter(f => s[f]).map(f => [f, s[f]])), status:'Active', id:newId('students')}));
+}
+function importer(){
+  const file = el('input', {type:'file', accept:'.csv'});
+  file.onchange = async () => { importStudents(await file.files[0].text()); file.value = ''; };
+  return el('div', {className:'card noprint'}, el('b', {textContent:'Import students from Excel (CSV): '}), file,
+    button('Sample file', () => csv('students-sample', ['roll','name','father','cls','section','phone','fee'], [['101','Student Name','Father Name','5','A','03001234567','1000']]), 'gray'));
+}
+function payslip(x){
+  refresh = () => {};
+  $('main').replaceChildren(el('div', {className:'paper'}, letterhead('Salary Slip - ' + x.month),
+    table(['Detail','Value'], [['Staff', x.staff], ['Basic', money(x.basic)], ['Allowances', money(x.allowance)], ['Overtime', money(x.overtime)], ['Deductions', money(x.deduction)], ['Advance / Loan', money(x.advance)], ['Net Salary', money(netPay(x))], ['Status', x.status]]),
+    p('Signature: ____________________')), printButton(), button('Back', () => show('Payroll'), 'gray noprint'));
+}
+
+// ---------- Student profile and ID card ----------
+function profile(s){
+  refresh = () => {};
+  const details = MODULES.students.fields.filter(([f]) => f !== 'photo' && s[f]).map(([f, label]) => [label.replace('*', ''), s[f]]);
+  const parts = [el('div', {className:'paper'}, letterhead('Student Profile'), ...photo(s), table(['Detail','Value'], details))];
+  if (canRead('attendance')){
+    const a = db.attendance.filter(x => x.roll === s.roll);
+    parts.push(card(h3('Attendance'), p(['Present','Absent','Late','Leave','Half Day'].map(v => v + ': ' + a.filter(x => x.status === v).length).join(' | '))));
+  }
+  if (canRead('fees')) parts.push(card(h3('Fee Ledger'), table(['Date','Type','Month','Amount'], db.fees.filter(f => f.roll === s.roll).map(f => [f.date, f.kind || 'Tuition', f.month, money(f.amount)]))));
+  if (canRead('marks')) parts.push(card(h3('Marks'), table(['Exam','Subject','Obtained','Total'], db.marks.filter(m => m.roll === s.roll).map(m => [m.exam, m.subject, m.got, m.total]))));
+  if (canRead('discipline')) parts.push(card(h3('Welfare & Discipline'), table(['Date','Type','Details'], db.discipline.filter(x => x.roll === s.roll).map(x => [x.date, x.type, x.detail]))));
+  const idCard = () => $('main').replaceChildren(el('div', {className:'paper center', style:'max-width:300px'},
+    letterhead('STUDENT ID CARD'), ...photo(s), h3(s.name), p('Father: ' + s.father), p('Class: ' + classOf(s)), p('Admission No: ' + s.roll), p('Phone: ' + (s.phone || '-'))),
+    printButton(), button('Back', () => show('Students'), 'gray noprint'));
+  $('main').replaceChildren(...parts, printButton(), button('ID Card', idCard, 'noprint'), button('Back', () => show('Students'), 'gray noprint'));
+}
+
+// ---------- Fees ----------
+function receipt(f){
+  refresh = () => {};
+  const s = student(f.roll) || {};
+  $('main').replaceChildren(el('div', {className:'paper'}, letterhead('Fee Receipt'),
+    table(['Detail','Value'], [['Receipt No', 'R-' + f.id.slice(0, 6).toUpperCase()], ['Student', s.name || ''], ['Admission No', f.roll], ['Father', s.father || ''], ['Class', s.cls ? classOf(s) : ''],
+      ['Fee Type', f.kind || 'Tuition'], ['Month', f.month], ['Payment Date', f.date], ['Method', f.method || 'Cash'], ['Amount Paid', money(f.amount)]]),
+    p('Signature: ____________________')), printButton(), button('Back', () => show('Fees'), 'gray noprint'));
+}
+function dueList(month){
+  return active().filter(s => num(s.fee) && !(s.admitted && s.admitted.slice(0, 7) > month)).map(s => {
+    const paid = sum(db.fees.filter(f => f.roll === s.roll && f.month === month && (f.kind || 'Tuition') === 'Tuition'), 'amount');
+    return {s, paid, due: num(s.fee) - num(s.discount) - paid};
+  }).filter(x => x.due > 0);
+}
+function dues(){
+  const month = el('input', {type:'month', value:today().slice(0, 7), onchange:() => draw()});
+  const list = el('div');
+  const heads = ['Adm No','Name','Class','Phone','Paid','Due'];
+  let links = [];
+  let rows = [];
+  function draw(){
+    const data = dueList(month.value);
+    rows = data.map(({s, paid, due}) => [s.roll, s.name, classOf(s), s.phone || '', paid, due]);
+    links = data.map(({s, due}) => whatsapp(s.phone, 'Assalam o Alaikum. Fee of ' + money(due) + ' for ' + s.name + ' (' + month.value + ') is pending. ' + school().name));
+    const missing = active().filter(s => !num(s.fee)).length;
+    list.replaceChildren(h3('Total due: ' + money(sum(data, 'due'))), ...(missing ? [p(missing + ' student(s) have no Monthly Fee set.')] : []), table([...heads, 'Message'], rows.map((r, i) => [...r, links[i]])));
+  }
+  refresh = draw;
+  draw();
+  return [h2('Fee Defaulters'), card(month, printButton(), button('Excel (CSV)', () => csv('fee-dues', heads, rows), 'noprint'), list)];
+}
+
+// ---------- Fee vouchers and cashbook ----------
+function monthsBetween(from, to){
+  const out = [];
+  let [y, m] = from.split('-').map(Number);
+  while (out.length < 36){
+    const key = y + '-' + String(m).padStart(2, '0');
+    if (key >= to) break;
+    out.push(key);
+    if (++m > 12){ m = 1; y++; }
+  }
+  return out;
+}
+function balance(s, month){
+  const net = Math.max(0, num(s.fee) - num(s.discount));
+  const paid = k => sum(db.fees.filter(f => f.roll === s.roll && f.month === k && (f.kind || 'Tuition') === 'Tuition'), 'amount');
+  let from = school().feeStart;
+  if (from && s.admitted && s.admitted.slice(0, 7) > from) from = s.admitted.slice(0, 7);
+  const arrears = /^\d{4}-\d{2}$/.test(from) ? monthsBetween(from, month).reduce((t, k) => t + Math.max(0, net - paid(k)), 0) : 0;
+  return {current:Math.max(0, net - paid(month)), arrears};
+}
+function vouchers(){
+  const cls = el('select', {className:'noprint', onchange:() => draw()}, ...options(classes(), 'Select class'));
+  const month = el('input', {type:'month', className:'noprint', value:today().slice(0, 7), onchange:() => draw()});
+  const out = el('div');
+  function draw(){
+    const st = school();
+    const due = month.value + '-' + String(Math.min(28, num(st.dueDay) || 10)).padStart(2, '0');
+    const list = active().filter(s => classOf(s) === cls.value).map(s => ({s, ...balance(s, month.value)})).filter(x => x.current + x.arrears > 0);
+    out.replaceChildren(...(list.length ? list.map(({s, current, arrears}) => el('div', {className:'dmc'}, ...['School Copy','Parent Copy'].map(copy =>
+      el('div', {className:'paper'}, el('b', {textContent:st.name + ' - FEE VOUCHER (' + copy + ')'}),
+        p(s.name + ' | Father: ' + s.father + ' | Class: ' + classOf(s) + ' | Adm No: ' + s.roll),
+        table(['Detail','Amount'], [['Tuition ' + month.value, money(current)], ['Arrears', money(arrears)], ['Payable by ' + due, money(current + arrears)], ['After due date', money(current + arrears + num(st.lateFine))]]),
+        p('Cashier: ____________'))))) : [p('Choose a class. Only students with fee due are shown.')]));
+  }
+  draw();
+  const classFee = el('input', {type:'number', min:0, placeholder:'Monthly fee'});
+  const setFee = () => {
+    const list = active().filter(s => classOf(s) === cls.value);
+    if (!list.length || classFee.value === '') return alert('Choose a class and type the fee.');
+    if (confirm('Set monthly fee ' + classFee.value + ' for ' + list.length + ' student(s) of ' + cls.value + '?')){ list.forEach(s => put('students', {...s, fee:classFee.value})); draw(); }
+  };
+  return [h2('Fee Vouchers'), card(cls, month, printButton(), ...(canWrite('students') ? [el('div', {className:'noprint'}, el('b', {textContent:'Class fee setup: '}), classFee, button('Apply to class', setFee))] : [])), out];
+}
+function cashbook(){
+  const month = el('input', {type:'month', value:today().slice(0, 7), onchange:() => draw()});
+  const list = el('div');
+  const heads = ['Date','Detail','Income','Expense','Balance'];
+  let rows = [];
+  function draw(){
+    const all = [...db.fees.map(f => ({date:f.date, detail:(f.kind || 'Tuition') + ' fee - ' + studentName(f.roll), inn:num(f.amount), out:0})),
+      ...db.expenses.map(e => ({date:e.date, detail:e.category + ' - ' + e.detail, inn:0, out:num(e.amount)}))].sort((a, b) => a.date.localeCompare(b.date));
+    let total = all.filter(x => x.date.slice(0, 7) < month.value).reduce((t, x) => t + x.inn - x.out, 0);
+    const opening = total;
+    rows = all.filter(x => x.date.startsWith(month.value)).map(x => { total += x.inn - x.out; return [x.date, x.detail, x.inn || '', x.out || '', total]; });
+    list.replaceChildren(p('Opening balance: ' + money(opening)), table(heads, rows), h3('Closing balance: ' + money(total)));
+  }
+  refresh = draw;
+  draw();
+  return [h2('Cashbook'), card(month, printButton(), button('Excel (CSV)', () => csv('cashbook', heads, rows), 'noprint'), list)];
+}
+
+// ---------- Merit list, result analysis, timetable grid ----------
+function merit(){
+  const list = el('div');
+  function draw(){
+    const wanted = [...new Set(db.enquiries.map(q => q.cls))].sort();
+    list.replaceChildren(...(wanted.length ? wanted.map(c => el('div', {}, h3('Class ' + c), table(['Merit No','Name','Father','Score','Documents','Status'],
+      db.enquiries.filter(q => q.cls === c && q.score !== '' && q.score != null && q.status !== 'Rejected').sort((a, b) => num(b.score) - num(a.score))
+        .map((q, i) => [i + 1, q.name, q.father, q.score, q.documents || 'Pending', q.status])))) : [p('Add test scores in Admissions.')]));
+  }
+  refresh = draw;
+  draw();
+  return [h2('Admission Merit List'), card(printButton(), list)];
+}
+function analysis(){
+  const exam = el('select', {onchange:() => draw()}, ...options(examNames(), 'Select exam'));
+  const out = el('div');
+  function draw(){
+    const rows = [];
+    classes().forEach(c => {
+      const marks = results(c, exam.value).flatMap(r => r.m);
+      [...new Set(marks.map(m => m.subject))].sort().forEach(sub => {
+        const l = marks.filter(m => m.subject === sub), pct = l.map(m => num(m.got) / num(m.total) * 100), present = l.filter(m => !isAbsent(m));
+        const passed = present.filter(m => num(m.got) / num(m.total) * 100 >= num(school().passMark)).length;
+        rows.push([c, sub, present.length, l.length - present.length, passed, present.length ? Math.round(passed / present.length * 100) + '%' : '-',
+          present.length ? Math.round(present.reduce((t, m) => t + num(m.got) / num(m.total) * 100, 0) / present.length) + '%' : '-', Math.round(Math.max(...pct)) + '%']);
+      });
+    });
+    out.replaceChildren(table(['Class','Subject','Appeared','Absent','Passed','Pass rate','Average','Highest'], rows));
+  }
+  refresh = draw;
+  draw();
+  return [h2('Result Analysis'), card(exam, printButton(), out)];
+}
+function timetableView(){
+  const by = el('select', {onchange:() => { fill(); draw(); }}, ...options(['Class','Teacher']));
+  const pick = el('select', {onchange:() => draw()});
+  const out = el('div');
+  const key = () => by.value === 'Class' ? 'cls' : 'teacher';
+  const fill = () => pick.replaceChildren(...options([...new Set(db.timetable.map(t => t[key()]))].sort()));
+  function draw(){
+    const mine = db.timetable.filter(t => t[key()] === pick.value);
+    const periods = [...new Set(mine.map(t => num(t.period)))].sort((a, b) => a - b);
+    out.replaceChildren(h3(by.value + ': ' + (pick.value || '-') + ' (' + mine.length + ' periods a week)'),
+      table(['Day', ...periods.map(n => 'Period ' + n)], ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map(day => [day, ...periods.map(n => {
+        const t = mine.find(x => x.day === day && num(x.period) === n);
+        return t ? t.subject + ' (' + (by.value === 'Class' ? t.teacher : t.cls) + ')' : '-';
+      })])));
+  }
+  fill();
+  draw();
+  return [h2('Timetable View'), card(by, pick, printButton(), out)];
 }
 
 // ---------- Attendance ----------
-function attendance(){
-  const date = el('input', {type:'date', value:today(), onchange:draw});
-  const classes = [...new Set(db.students.map(s => s.cls))].sort();
-  const cls = el('select', {onchange:draw}, ...classes.map(c => el('option', {value:c, textContent:'Class ' + c})));
+const STATUSES = ['Present','Absent','Late','Leave','Half Day'];
+function daily(key){
+  const staff = key === 'staffatt';
+  const people = () => staff ? db.staff.filter(x => x.status !== 'Left').map(x => ({ref:x.id, label:x.post, name:x.name, group:'All'}))
+    : active().map(s => ({ref:s.roll, label:s.roll, name:s.name, group:classOf(s)}));
+  const date = el('input', {type:'date', value:today(), onchange:() => draw()});
+  const group = el('select', {onchange:() => draw()}, ...options(staff ? ['All'] : classes()));
   const list = el('div');
+  const record = ref => db[key].find(a => a.date === date.value && a.roll === ref);
+  const mark = (ref, status) => { if (date.value) put(key, {id:date.value + '_' + encodeURIComponent(ref), date:date.value, roll:ref, status}); };
+  const members = () => people().filter(x => x.group === group.value);
   function draw(){
-    const rows = db.students.filter(s => s.cls === cls.value).map(s => {
-      const rec = db.attendance.find(a => a.date === date.value && a.roll === s.roll);
-      const pick = el('select', {}, ...['','Present','Absent','Leave'].map(v => el('option', {value:v, textContent:v || 'Not marked'})));
-      pick.value = rec ? rec.status : '';
-      pick.onchange = () => {
-        if (!date.value) return alert('Choose a date first.');
-        put('attendance', {id: date.value + '_' + encodeURIComponent(s.roll), date:date.value, roll:s.roll, status:pick.value});
-      };
-      return [s.roll, s.name, pick];
+    const rows = members().map(x => {
+      const pick = el('select', {disabled:!canWrite(key)}, ...options(STATUSES, 'Not marked'));
+      pick.value = record(x.ref)?.status || '';
+      pick.onchange = () => mark(x.ref, pick.value);
+      const s = !staff && record(x.ref)?.status === 'Absent' && student(x.ref);
+      return [x.label, x.name, pick, s ? whatsapp(s.phone, 'Assalam o Alaikum. ' + s.name + ' was absent on ' + date.value + '. ' + school().name) : ''];
     });
-    list.replaceChildren(rows.length ? table(['Adm No','Name','Status'], rows) : el('p', {textContent:'Add students first.'}));
+    list.replaceChildren(rows.length ? table([staff ? 'Designation' : 'Adm No','Name','Status',''], rows) : p('No records yet.'));
   }
   refresh = draw;
   draw();
-  return [el('h2', {textContent:'Attendance'}), card(date, cls, button('Print', () => print(), 'noprint'), list)];
-}
-
-// ---------- Fee receipt ----------
-function receipt(f){
-  const s = db.students.find(x => x.roll === f.roll) || {};
-  const rows = [['Student', s.name || ''], ['Admission No', f.roll], ['Father', s.father || ''], ['Class', s.cls || ''], ['Month', f.month], ['Payment Date', f.date], ['Amount Paid', Number(f.amount).toLocaleString()]];
-  document.getElementById('main').replaceChildren(
-    el('div', {className:'paper'}, el('h2', {textContent:'Fee Receipt'}), table(['Detail','Value'], rows), el('p', {textContent:'Signature: ____________________'})),
-    button('Print', () => print(), 'noprint'), button('Back', () => show('Fees'), 'noprint gray'));
-}
-
-// ---------- Fee dues ----------
-function dues(){
-  const month = el('input', {type:'month', value:today().slice(0,7), onchange:draw});
-  const list = el('div');
-  function draw(){
-    let total = 0;
-    const rows = [];
-    db.students.forEach(s => {
-      if (!s.fee) return;
-      const paid = db.fees.filter(f => f.roll === s.roll && f.month === month.value).reduce((t,f) => t + Number(f.amount), 0);
-      const due = Number(s.fee) - paid;
-      if (due > 0){ total += due; rows.push([s.roll, s.name, s.cls, s.phone || '', String(paid), String(due)]); }
+  const month = el('input', {type:'month', value:today().slice(0, 7)});
+  const report = el('div');
+  const monthly = () => {
+    const rows = members().map(x => {
+      const a = db[key].filter(r => r.roll === x.ref && r.date.startsWith(month.value) && r.status);
+      const n = v => a.filter(r => r.status === v).length;
+      const pct = a.length ? (n('Present') + n('Late') + n('Half Day') / 2) / a.length * 100 : null;
+      return [x.name, ...STATUSES.map(n), pct === null ? '-' : pct.toFixed(0) + '%' + (pct < 75 ? ' LOW' : '')];
     });
-    const missing = db.students.filter(s => !s.fee).length;
-    list.replaceChildren(el('h3', {textContent:'Total due: ' + total.toLocaleString()}),
-      ...(missing ? [el('p', {textContent:missing + ' student(s) have no Monthly Fee set. Edit them in Students.'})] : []),
-      table(['Adm No','Name','Class','Phone','Paid','Due'], rows));
+    report.replaceChildren(h3('Summary ' + month.value), table(['Name', ...STATUSES, 'Attendance'], rows));
+  };
+  return [h2(staff ? 'Staff Attendance' : 'Attendance'),
+    card(date, group, ...(canWrite(key) ? [button('Mark all Present', () => members().forEach(x => { if (!record(x.ref)?.status) mark(x.ref, 'Present'); }), 'noprint')] : []), printButton(), list),
+    card(h3('Monthly summary'), month, button('Show', monthly, 'noprint'), report)];
+}
+
+// ---------- Exams ----------
+const grade = pct => pct >= 80 ? 'A+' : pct >= 70 ? 'A' : pct >= 60 ? 'B' : pct >= 50 ? 'C' : pct >= num(school().passMark) ? 'D' : 'F';
+function results(cls, exam){
+  const list = db.students.filter(s => classOf(s) === cls).map(s => {
+    const m = db.marks.filter(x => x.roll === s.roll && x.exam === exam);
+    const got = sum(m, 'got'), total = sum(m, 'total');
+    const passed = m.every(x => !isAbsent(x) && num(x.got) / num(x.total) * 100 >= num(school().passMark));
+    return {s, m, got, total, pct: total ? got / total * 100 : 0, passed};
+  }).filter(r => r.m.length).sort((a, b) => b.pct - a.pct);
+  list.forEach(r => r.position = 1 + list.filter(o => o.pct > r.pct).length);
+  return list;
+}
+const isAbsent = m => !!m.absent && !num(m.got);
+const examNames = () => [...new Set(db.marks.map(m => m.exam))].sort();
+
+function marksEntry(){
+  const cls = el('select', {onchange:() => draw()}, ...options(classes(), 'Select class'));
+  const exam = el('input', {placeholder:'Exam (e.g. Mid Term)', onchange:() => draw()});
+  const subject = el('input', {placeholder:'Subject', onchange:() => draw()});
+  const total = el('input', {type:'number', min:1, placeholder:'Total marks', value:100});
+  const list = el('div');
+  let boxes = [];
+  const find = roll => db.marks.find(m => m.roll === roll && m.exam === exam.value.trim() && m.subject === subject.value.trim());
+  function draw(){
+    boxes = [];
+    if (!cls.value || !exam.value.trim() || !subject.value.trim()) return list.replaceChildren(p('Choose class, exam and subject.'));
+    const rows = active().filter(s => classOf(s) === cls.value).map(s => {
+      const old = find(s.roll);
+      const box = el('input', {type:'number', min:0, step:'any', value:old?.got ?? ''});
+      const absent = el('input', {type:'checkbox', checked:!!old?.absent, onchange:() => { box.value = absent.checked ? 0 : ''; box.disabled = absent.checked; }});
+      box.disabled = absent.checked;
+      boxes.push({s, box, absent});
+      return [s.roll, s.name, box, absent];
+    });
+    list.replaceChildren(table(['Adm No','Name','Obtained','Absent'], rows), button('Save All Marks', saveAll));
+  }
+  function saveAll(){
+    const max = num(total.value), filled = boxes.filter(b => b.box.value !== '');
+    if (max <= 0 || filled.some(b => num(b.box.value) > max || num(b.box.value) < 0)) return alert('Check the total and obtained marks.');
+    filled.forEach(({s, box, absent}) => {
+      const e = exam.value.trim(), sub = subject.value.trim();
+      put('marks', {id: find(s.roll)?.id || newId('marks'), roll:s.roll, exam:e, subject:sub, got:box.value, total:total.value, absent:absent.checked});
+    });
+    alert('Saved ' + filled.length + ' result(s).');
+  }
+  draw();
+  return [h2('Marks Entry'), card(cls, exam, subject, total, list)];
+}
+function resultSheet(){
+  const cls = el('select', {onchange:() => draw()}, ...options(classes(), 'Select class'));
+  const exam = el('select', {onchange:() => draw()}, ...options(examNames(), 'Select exam'));
+  const out = el('div');
+  const heads = ['Position','Adm No','Name','Obtained','Total','Percent','Grade','Result'];
+  let rows = [];
+  function draw(){
+    rows = results(cls.value, exam.value).map(r => [r.position, r.s.roll, r.s.name, r.got, r.total, r.pct.toFixed(1) + '%', r.passed ? grade(r.pct) : 'F', r.passed ? 'Pass' : 'Fail']);
+    out.replaceChildren(h3(school().name + ' - ' + exam.value + ' - ' + cls.value), table(heads, rows));
   }
   refresh = draw;
   draw();
-  return [el('h2', {textContent:'Fee Dues'}), card(month, button('Print', () => print(), 'noprint'), list)];
+  return [h2('Result Sheet & Merit List'), card(cls, exam, printButton(), button('Excel (CSV)', () => csv('results', heads, rows), 'noprint'), out)];
 }
-
-// ---------- Report card ----------
-function report(){
-  const who = el('select', {className:'noprint', onchange:fill}, el('option', {value:'', textContent:'Select student'}),
-    ...db.students.map(s => el('option', {value:s.roll, textContent:studentName(s.roll)})));
-  const exam = el('select', {className:'noprint', onchange:draw});
+function reportCard(){
+  const who = studentSelect(db.students, () => fill());
+  const exam = el('select', {className:'noprint', onchange:() => draw()});
   const out = el('div');
   function fill(){
-    const names = [...new Set(db.marks.filter(m => m.roll === who.value).map(m => m.exam))];
-    exam.replaceChildren(...names.map(n => el('option', {value:n, textContent:n})));
+    const keep = exam.value, names = [...new Set(db.marks.filter(m => m.roll === who.value).map(m => m.exam))];
+    exam.replaceChildren(...options(names));
+    if (names.includes(keep)) exam.value = keep;
     draw();
   }
   function draw(){
-    const list = db.marks.filter(m => m.roll === who.value && m.exam === exam.value);
-    if (!list.length) return out.replaceChildren(el('p', {textContent:'Choose a student who has marks entered in Exams.'}));
-    const s = db.students.find(x => x.roll === who.value);
-    const got = list.reduce((t,m) => t + Number(m.got), 0);
-    const total = list.reduce((t,m) => t + Number(m.total), 0);
-    out.replaceChildren(el('div', {className:'paper'},
-      el('h2', {textContent:'Report Card - ' + exam.value}),
-      el('p', {textContent:'Name: ' + s.name + ' | Father: ' + s.father + ' | Class: ' + s.cls + ' | Adm No: ' + s.roll}),
-      table(['Subject','Obtained','Total'], list.map(m => [m.subject, m.got, m.total])),
-      el('h3', {textContent:'Total: ' + got + ' / ' + total + ' (' + (got / total * 100 || 0).toFixed(1) + '%)'}),
-      el('p', {textContent:'Class Teacher: ________   Principal: ________'})));
+    const s = student(who.value), r = s && results(classOf(s), exam.value).find(x => x.s.roll === s.roll);
+    if (!r) return out.replaceChildren(p('Choose a student who has marks entered.'));
+    out.replaceChildren(el('div', {className:'paper'}, letterhead('Report Card - ' + exam.value),
+      p('Name: ' + s.name + ' | Father: ' + s.father + ' | Class: ' + classOf(s) + ' | Adm No: ' + s.roll),
+      table(['Subject','Obtained','Total'], r.m.map(m => [m.subject, isAbsent(m) ? 'Absent' : m.got, m.total])),
+      h3('Total: ' + r.got + ' / ' + r.total + ' (' + r.pct.toFixed(1) + '%) Grade ' + (r.passed ? grade(r.pct) : 'F')),
+      p('Position: ' + r.position + ' | Result: ' + (r.passed ? 'PASS' : 'FAIL')),
+      p('Class Teacher: ________   Principal: ________')));
+  }
+  refresh = fill;
+  draw();
+  return [h2('Report Card'), card(who, exam, printButton(), out)];
+}
+
+// ---------- DMC, roll number slips, award list, ID cards ----------
+function words(n){
+  const ones = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  if (n < 20) return ones[n];
+  if (n < 100) return tens[Math.floor(n / 10)] + (n % 10 ? ' ' + ones[n % 10] : '');
+  if (n < 1000) return ones[Math.floor(n / 100)] + ' Hundred' + (n % 100 ? ' ' + words(n % 100) : '');
+  return words(Math.floor(n / 1000)) + ' Thousand' + (n % 1000 ? ' ' + words(n % 1000) : '');
+}
+const inWords = v => words(Math.floor(v)) + (v % 1 ? ' point ' + String(Math.round((v % 1) * 100) / 100).slice(2).split('').map(d => words(Number(d))).join(' ') : '');
+
+function classPicker(exams, build, title){
+  const cls = el('select', {className:'noprint', onchange:() => { fill(); draw(); }}, ...options(classes(), 'Select class'));
+  const exam = el('select', {className:'noprint', onchange:() => draw()}, ...options(exams, 'Select exam'));
+  const who = el('select', {className:'noprint', onchange:() => draw()});
+  const out = el('div');
+  const members = () => active().filter(s => classOf(s) === cls.value).sort((a, b) => num(a.rollNo) - num(b.rollNo));
+  function fill(){
+    who.replaceChildren(el('option', {value:'', textContent:'All students'}), ...members().map(s => el('option', {value:s.roll, textContent:studentName(s.roll)})));
+  }
+  function draw(){
+    if (!cls.value || !exam.value) return out.replaceChildren(p('Choose class and exam.'));
+    const list = build(cls.value, exam.value, members().filter(s => !who.value || s.roll === who.value));
+    out.replaceChildren(...(list.length ? list : [p('No records for this class and exam.')]));
+  }
+  fill();
+  draw();
+  return [h2(title), card(cls, exam, who, printButton()), out];
+}
+
+function dmc(){
+  return classPicker(examNames(), (cls, exam, members) => {
+    const all = results(cls, exam), pass = num(school().passMark);
+    return all.filter(r => members.some(s => s.roll === r.s.roll)).map(r => el('div', {className:'paper dmc'},
+      letterhead('DETAILED MARKS CERTIFICATE (DMC)'),
+      p('Examination: ' + exam + (school().year ? ' | Session: ' + school().year : '')),
+      table(['Detail','Value'], [['Name', r.s.name], ['Father Name', r.s.father], ['Class', cls], ['Roll No', r.s.rollNo || '-'], ['Admission No', r.s.roll], ['Date of Birth', r.s.dob || '-']]),
+      el('br'),
+      table(['Subject','Total','Passing','Obtained','Grade','Remarks'], r.m.map(m => {
+        const pct = num(m.got) / num(m.total) * 100;
+        return [m.subject, m.total, Math.ceil(num(m.total) * pass / 100), isAbsent(m) ? 'Absent' : m.got, pct >= pass ? grade(pct) : 'F', pct >= pass && !isAbsent(m) ? 'Pass' : 'Fail'];
+      })),
+      h3('Grand Total: ' + r.got + ' / ' + r.total),
+      p('Marks in words: ' + inWords(r.got)),
+      p('Percentage: ' + r.pct.toFixed(2) + '% | Grade: ' + (r.passed ? grade(r.pct) : 'F') + ' | Position: ' + (r.passed ? r.position : '-') + ' | Result: ' + (r.passed ? 'PASS' : 'FAIL')),
+      el('br'),
+      p('Class Teacher: ________   Exam Controller: ________   Principal: ________')));
+  }, 'DMC');
+}
+
+function slips(){
+  const exams = [...new Set(db.datesheet.map(d => d.exam))].sort();
+  return classPicker(exams, (cls, exam, members) => {
+    const papers = db.datesheet.filter(d => d.exam === exam && d.cls.trim().toLowerCase() === cls.toLowerCase()).sort((a, b) => a.date.localeCompare(b.date));
+    if (!papers.length) return [];
+    return members.map(s => el('div', {className:'paper dmc'}, letterhead('ROLL NUMBER SLIP - ' + exam), ...photo(s),
+      p('Name: ' + s.name + ' | Father: ' + s.father), p('Class: ' + cls + ' | Roll No: ' + (s.rollNo || '-') + ' | Admission No: ' + s.roll),
+      table(['Date','Subject','Time','Room'], papers.map(d => [d.date, d.subject, d.time || '-', d.room || '-'])),
+      p('Bring this slip to every paper.'), p('Exam Controller: ________   Principal: ________')));
+  }, 'Roll Number Slips');
+}
+
+function awardList(){
+  const cls = el('select', {className:'noprint', onchange:() => draw()}, ...options(classes(), 'Select class'));
+  const out = el('div');
+  function draw(){
+    const rows = active().filter(s => classOf(s) === cls.value).map((s, i) => [i + 1, s.rollNo || s.roll, s.name, s.father, '', '']);
+    out.replaceChildren(el('div', {className:'paper dmc', style:'max-width:100%'}, letterhead('AWARD LIST - Class ' + cls.value),
+      p('Exam: ____________  Subject: ____________  Total Marks: ______'),
+      table(['S.No','Roll No','Name','Father','Marks (figures)','Marks (words)'], rows), p('Examiner: ______________')));
+  }
+  draw();
+  return [h2('Award List'), card(cls, printButton()), out];
+}
+
+function idCards(){
+  const cls = el('select', {className:'noprint', onchange:() => draw()}, ...options(classes(), 'Select class'));
+  const out = el('div', {className:'idgrid'});
+  function draw(){
+    const list = active().filter(s => classOf(s) === cls.value);
+    out.replaceChildren(...(list.length ? list.map(s => el('div', {className:'idcard'},
+      el('img', {className:'biglogo', src:'logo.png', alt:'', onerror(){ this.remove(); }}),
+      el('b', {textContent:school().name}), p('STUDENT ID CARD'), ...photo(s), el('b', {textContent:s.name}),
+      p('Father: ' + s.father), p('Class: ' + classOf(s) + ' | Adm No: ' + s.roll), p('Phone: ' + (s.phone || '-')), p('Principal: ________'))) : [p('Choose a class.')]));
+  }
+  draw();
+  return [h2('Student ID Cards'), card(cls, printButton()), out];
+}
+
+// ---------- Certificates ----------
+function certificates(){
+  const staffOk = canRead('staff');
+  const kind = el('select', {className:'noprint', onchange:() => { fill(); draw(); }}, ...options(['School Leaving Certificate','Sports Certificate', ...(staffOk ? ['Experience Certificate'] : []), 'Character Certificate','Transfer Certificate','Bonafide Certificate']));
+  const who = el('select', {className:'noprint', onchange:() => draw()});
+  const event = el('input', {className:'noprint', placeholder:'Game / event and position', oninput:() => draw()});
+  const serial = el('input', {placeholder:'Serial No', className:'noprint', oninput:() => draw()});
+  const out = el('div');
+  const forStaff = () => kind.value === 'Experience Certificate';
+  function fill(){
+    who.replaceChildren(el('option', {value:'', textContent:forStaff() ? 'Select staff' : 'Select student'}),
+      ...(forStaff() ? db.staff.map(x => el('option', {value:x.id, textContent:x.name + ' - ' + x.post}))
+        : db.students.map(x => el('option', {value:x.roll, textContent:studentName(x.roll) + ' - ' + classOf(x)}))));
+    event.style.display = kind.value === 'Sports Certificate' ? '' : 'none';
+  }
+  function draw(){
+    const s = forStaff() ? db.staff.find(x => x.id === who.value) : student(who.value);
+    if (!s) return out.replaceChildren(p('Select a name. Check the wording before signing.'));
+    const id = forStaff() ? s.name : s.name + ', child of ' + s.father + ', Admission No ' + s.roll;
+    const born = s.dob ? ' The date of birth in our record is ' + s.dob + '.' : '';
+    const text = {
+      'School Leaving Certificate': () => 'This is to certify that ' + id + ', attended this school up to class ' + classOf(s) + ' and is leaving the school.' + born,
+      'Sports Certificate': () => 'This certificate is awarded to ' + id + ', of class ' + classOf(s) + ', in recognition of: ' + (event.value || '______________') + '.',
+      'Experience Certificate': () => 'This is to certify that ' + id + ' has served at this school as ' + s.post + ' from ' + (s.joined || '__________') + ' to ' + (s.status === 'Left' ? '__________' : 'date') + '. We wish them success.',
+      'Character Certificate': () => 'This is to certify that ' + id + ', has been a student of class ' + classOf(s) + ' at this school. To the best of our knowledge, the student bears a good moral character.',
+      'Transfer Certificate': () => 'This is to certify that ' + id + ', of class ' + classOf(s) + ', is permitted to transfer to another school.' + born,
+      'Bonafide Certificate': () => 'This is to certify that ' + id + ', is a bonafide student of class ' + classOf(s) + ' at this school.' + born
+    }[kind.value]();
+    out.replaceChildren(el('div', {className:'paper'}, letterhead(kind.value), p('Serial No: ' + (serial.value || '______') + '    Date: ' + today()), p(text), el('br'), p('Principal Signature and Stamp: ______________')));
+  }
+  fill();
+  draw();
+  return [h2('Certificates'), card(kind, who, event, serial, printButton(), out)];
+}
+
+// ---------- Dashboard, reports, settings, backup ----------
+function dashboard(){
+  const stat = (label, value) => card(label, el('b', {textContent:value}));
+  const month = today().slice(0, 7), t = db.attendance.filter(a => a.date === today()), st = db.staffatt.filter(a => a.date === today());
+  const stats = [];
+  const staffList = db.staff.filter(x => x.status !== 'Left');
+  const marked = t.filter(a => a.status);
+  if (canRead('students')) stats.push(stat('Students', active().length));
+  if (canRead('staff')) stats.push(stat('Teachers', staffList.filter(x => /teacher/i.test(x.post)).length));
+  if (canRead('attendance')) stats.push(stat('Attendance today', marked.length ? Math.round(marked.filter(a => ['Present','Late'].includes(a.status)).length / marked.length * 100) + '%' : '-'));
+  if (canRead('fees')) stats.push(stat('Fees this month', money(sum(db.fees.filter(f => f.date.startsWith(month)), 'amount'))));
+  const more = [];
+  if (canRead('students')) more.push(stat('Classes', classes().length));
+  if (canRead('staff')) more.push(stat('All staff', staffList.length), stat('Staff present today', st.filter(a => ['Present','Late'].includes(a.status)).length));
+  if (canRead('attendance')) more.push(stat('Students present today', t.filter(a => ['Present','Late'].includes(a.status)).length), stat('Absent today', t.filter(a => a.status === 'Absent').length));
+  if (canRead('fees')) more.push(stat('Fees today', money(sum(db.fees.filter(f => f.date === today()), 'amount'))), stat('Tuition due this month', money(sum(dueList(month), 'due'))));
+  const quick = [['Students','students','Add student'],['Attendance','attendance','Mark attendance'],['Fees','fees','Collect fee'],['Marks Entry','marks','Enter marks']].filter(q => canWrite(q[1]));
+  const upcoming = db.events.filter(e => e.date >= today()).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 5);
+  const notices = [...db.notices].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+  const recent = db.students.filter(s => s.admitted).sort((a, b) => b.admitted.localeCompare(a.admitted)).slice(0, 5);
+  refresh = () => show('Dashboard');
+  return [h2(role === 'admin' ? 'Admin Dashboard' : 'Dashboard'), el('div', {className:'stats'}, ...stats), el('div', {className:'stats'}, ...more),
+    ...(quick.length ? [card(h3('Quick links'), ...quick.map(q => button(q[2], () => show(q[0]))))] : []),
+    card(h3('Upcoming events and holidays'), table(['Date','Event','Type'], upcoming.map(e => [e.date, e.name, e.type]))),
+    card(h3('Notices'), table(['Date','Heading','Message'], notices.map(n => [n.date, n.name, n.detail]))),
+    card(h3('Recent admissions'), table(['Date','Name','Class'], recent.map(s => [s.admitted, s.name, classOf(s)])))];
+}
+function reports(){
+  const month = el('input', {type:'month', value:today().slice(0, 7), onchange:() => draw()});
+  const out = el('div');
+  function draw(){
+    const parts = [h3('Student strength'), table(['Class','Boys','Girls','Total'], classes().map(c => {
+      const l = active().filter(s => classOf(s) === c);
+      return [c, l.filter(s => s.gender === 'Male').length, l.filter(s => s.gender === 'Female').length, l.length];
+    })), p(['Left','Transferred','Graduated'].map(v => v + ': ' + db.students.filter(s => s.status === v).length).join(' | '))];
+    if (canRead('fees')){
+      const fees = db.fees.filter(f => f.date.startsWith(month.value)), exp = db.expenses.filter(e => e.date.startsWith(month.value));
+      const group = (l, f, def) => [...new Set(l.map(x => x[f] || def))].map(k => [k, money(sum(l.filter(x => (x[f] || def) === k), 'amount'))]);
+      parts.push(h3('Income'), table(['Fee type','Amount'], group(fees, 'kind', 'Tuition')), h3('Expenses'), table(['Category','Amount'], group(exp, 'category', 'Other')),
+        h3('Income ' + money(sum(fees, 'amount')) + ' - Expenses ' + money(sum(exp, 'amount')) + ' = Balance ' + money(sum(fees, 'amount') - sum(exp, 'amount'))));
+    }
+    if (canRead('inventory')) parts.push(h3('Stock value: ' + money(db.inventory.filter(i => i.condition !== 'Disposed').reduce((t, i) => t + num(i.qty) * num(i.cost), 0))));
+    out.replaceChildren(...parts);
   }
   refresh = draw;
   draw();
-  return [el('h2', {className:'noprint', textContent:'Report Card'}), card(who, exam, button('Print', () => print(), 'noprint'), out)];
+  return [h2('Reports'), card(month, printButton(), out)];
 }
-
-// ---------- Dashboard ----------
-function dashboard(){
-  const month = today().slice(0,7);
-  const stat = (label, value) => card(label, el('b', {textContent:value}));
-  const todays = db.attendance.filter(a => a.date === today());
-  refresh = () => show('Dashboard');
-  const cards = [
-    stat('Students', db.students.length),
-    stat('Staff', db.staff.length),
-    stat('Present today', todays.filter(a => a.status === 'Present').length),
-    stat('Absent today', todays.filter(a => a.status === 'Absent').length),
-    stat('Fees paid this month', db.fees.filter(f => f.date.startsWith(month)).reduce((t,f) => t + Number(f.amount), 0).toLocaleString())];
-  const visible = role === 'admin' ? cards : [cards[0], cards[2], cards[3]];
-  return [el('h2', {textContent:'Dashboard'}), el('div', {className:'stats'}, ...visible)];
-}
-
-// ---------- Backup ----------
-function backup(){
-  const download = () => {
-    const a = el('a', {href:URL.createObjectURL(new Blob([JSON.stringify(db)], {type:'application/json'})), download:'school-backup-' + today() + '.json'});
-    a.click();
+function settings(){
+  const s = school();
+  const form = el('form');
+  const inputs = [['name','School name'],['address','Address'],['phone','Phone'],['year','Academic year'],['passMark','Pass mark %'],['feeStart','Count arrears from month (YYYY-MM)'],['dueDay','Fee due day of month'],['lateFine','Late fine']].map(([f, label]) => {
+    const input = el('input', {value:s[f], title:label, type:f === 'passMark' ? 'number' : 'text'});
+    form.append(el('p', {}, el('label', {}, label + ' ', input)));
+    return [f, input];
+  });
+  form.append(el('button', {className:'btn', textContent:'Save'}));
+  form.onsubmit = e => {
+    e.preventDefault();
+    put('settings', {id:'school', ...Object.fromEntries(inputs.map(([f, i]) => [f, i.value.trim()]))});
+    alert('Saved.');
   };
+  return [h2('School Settings'), card(form)];
+}
+function backup(){
+  const download = () => el('a', {href:URL.createObjectURL(new Blob([JSON.stringify(db)], {type:'application/json'})), download:'school-backup-' + today() + '.json'}).click();
   const file = el('input', {type:'file', accept:'.json'});
   file.onchange = async () => {
     try {
       const data = JSON.parse(await file.files[0].text());
-      if (!KEYS.every(k => Array.isArray(data[k]))) throw new Error();
+      if (!Array.isArray(data.students)) throw new Error();
       if (!confirm('Add the records in this backup to the school database?')) return;
-      KEYS.forEach(k => data[k].forEach(x => put(k, {...x, id: x.id || (k === 'attendance'
-        ? x.date + '_' + encodeURIComponent(x.roll)
-        : encodeURIComponent(k === 'students' ? x.roll : Object.values(x).join('|')).slice(0, 300))})));
+      KEYS.filter(k => k !== 'audit').forEach(k => (data[k] || []).forEach(x => put(k, {...x, id: x.id || (k === 'attendance' ? x.date + '_' + encodeURIComponent(x.roll) : newId(k))})));
       show('Dashboard');
     } catch { alert('This is not a valid backup file.'); }
   };
-  return [el('h2', {textContent:'Backup'}), card(el('p', {textContent:'Download a backup every week and keep it on a USB drive.'}), button('Download Backup', download)), card(el('p', {textContent:'Restore from a backup file:'}), file)];
+  return [h2('Backup'), card(p('Download a backup every week. It contains private records, so keep it safe.'), button('Download Backup', download)),
+    ...(role === 'admin' ? [card(p('Restore from a backup file:'), file)] : [])];
 }
 
-// ---------- Navigation ----------
-const $ = id => document.getElementById(id);
-function show(page){
-  const views = {Dashboard:dashboard, Students:() => crud('students'), Staff:() => crud('staff'), Attendance:attendance, Fees:() => crud('fees'), Exams:() => crud('marks'), 'Fee Dues':dues, 'Report Card':report, Backup:backup};
-  current = page;
+function activity(){
+  const list = el('div');
+  const draw = () => list.replaceChildren(table(['Time','User','Action','Section','Record'],
+    [...db.audit].sort((a, b) => b.time.localeCompare(a.time)).map(x => [new Date(x.time).toLocaleString(), x.user, x.action, x.section, x.detail])));
+  refresh = draw;
+  draw();
+  return [h2('Activity Log'), card(p('Latest 200 changes.'), list)];
+}
+
+// ---------- Menu: [name, what you need to read, view] ----------
+const PAGES = [
+  ['Dashboard','settings',dashboard],
+  'Students',
+  ['Students','students',pre => register('students', pre)],['Admissions','enquiries',() => register('enquiries')],['Merit List','enquiries',merit],['Attendance','attendance',() => daily('attendance')],
+  ['ID Cards','enquiries',idCards],['Certificates','enquiries',certificates],['Welfare','discipline',() => register('discipline')],
+  'Examination',
+  ['Date Sheet','datesheet',() => register('datesheet')],['Roll No Slips','datesheet',slips],['Award List','marks',awardList],['Marks Entry','marks',marksEntry],
+  ['Marks List','marks',() => register('marks')],['Result Sheet','marks',resultSheet],['DMC','marks',dmc],['Result Analysis','marks',analysis],['Report Card','marks',reportCard],
+  'Fees & Accounts',
+  ['Fees','fees',() => register('fees')],['Fee Vouchers','fees',vouchers],['Fee Defaulters','fees',dues],['Cashbook','expenses',cashbook],['Expenses','expenses',() => register('expenses')],['Payroll','payroll',() => register('payroll')],
+  'Staff',
+  ['Staff','staff',() => register('staff')],['Staff Attendance','staffatt',() => daily('staffatt')],['Leave','leaves',() => register('leaves')],
+  'School',
+  ['Timetable','timetable',() => register('timetable')],['Timetable View','timetable',timetableView],['Homework','homework',() => register('homework')],['Library','library',() => register('library')],
+  ['Transport','transport',() => register('transport')],['Hostel','hostel',() => register('hostel')],['Inventory','inventory',() => register('inventory')],
+  ['Suppliers','suppliers',() => register('suppliers')],['Events','events',() => register('events')],['Notices','notices',() => register('notices')],['Alumni','alumni',() => register('alumni')],
+  'System',
+  ['Reports','students',reports],['Activity Log','audit',activity],['Settings','settings',settings],['Backup','settings',backup]
+];
+function menu(name){
+  const items = [];
+  let heading = '';
+  PAGES.forEach(x => {
+    if (typeof x === 'string') return heading = x;
+    if (!allowed(x)) return;
+    if (heading){ items.push(el('h4', {textContent:heading})); heading = ''; }
+    items.push(el('button', {textContent:x[0], className:x[0] === name ? 'on' : '', onclick:() => show(x[0])}));
+  });
+  return items;
+}
+const allowed = ([name, key]) => canRead(key) && !(name === 'Marks Entry' && !canWrite('marks')) && !(name === 'Settings' && role !== 'admin') && !(name === 'Backup' && !['admin','principal'].includes(role));
+function show(name, prefill){
+  current = name;
   refresh = () => {};
-  $('main').replaceChildren(...views[page]());
-  $('nav').replaceChildren(...PAGES[role].map(p => el('button', {textContent:p, className:p === page ? 'on' : '', onclick:() => show(p)})),
+  $('title').textContent = school().name;
+  $('main').replaceChildren(...PAGES.find(x => x[0] === name)[2](prefill));
+  $('nav').className = '';
+  $('nav').replaceChildren(el('div', {className:'brand', textContent:'AL-FAJAR'}), ...menu(name),
     el('button', {textContent:'Logout', onclick:() => auth.signOut().then(() => location.reload())}));
 }
+$('menu').onclick = () => $('nav').classList.toggle('open');
 
 // ---------- Login ----------
 function screen(name, message = ''){
@@ -324,6 +914,13 @@ $('loginForm').onsubmit = e => {
   auth.signInWithEmailAndPassword($('email').value.trim(), $('password').value)
     .catch(() => screen('login', 'Login failed. Check email, password and internet.'));
 };
+$('forgot').onclick = () => {
+  const email = $('email').value.trim();
+  if (!email) return screen('login', 'Type your email in the Email box first, then tap Forgot password.');
+  auth.sendPasswordResetEmail(email)
+    .then(() => screen('login', 'If this email has an account, a reset link has been sent. Check Inbox and Spam.'))
+    .catch(() => screen('login', 'Could not send the link. Check the email and internet.'));
+};
 auth.onAuthStateChanged(async user => {
   stops.forEach(stop => stop());
   stops = [];
@@ -331,16 +928,16 @@ auth.onAuthStateChanged(async user => {
   if (!user) return screen('login');
   screen('', 'Loading school data...');
   try {
-    const profile = await store.collection('users').doc(user.uid).get();
-    role = profile.exists ? profile.data().role : '';
-    if (!PAGES[role]){
+    const me = await store.collection('users').doc(user.uid).get();
+    role = me.exists ? me.data().role : '';
+    if (!Object.hasOwn(READ, role)){
       await auth.signOut();
       return screen('login', 'This account has not been approved by the admin.');
     }
-    const keys = role === 'admin' ? KEYS : ['students','attendance','marks'];
-    await Promise.all(keys.map(k => new Promise((resolve, reject) => {
+    await Promise.all(READ[role].map(k => new Promise((resolve, reject) => {
       let first = true;
-      stops.push(store.collection(k).onSnapshot(snap => {
+      const source = k === 'audit' ? store.collection(k).orderBy('time', 'desc').limit(200) : store.collection(k);
+      stops.push(source.onSnapshot(snap => {
         db[k] = snap.docs.map(d => ({id:d.id, ...d.data()}));
         if (first){ first = false; resolve(); } else refresh();
       }, reject));
@@ -348,7 +945,7 @@ auth.onAuthStateChanged(async user => {
     screen('app');
     show('Dashboard');
   } catch (err) {
-    screen('login', 'Could not load data: ' + err.message);
+    screen('login', 'Could not load data: ' + err.message + ' (Have you published the new Firebase rules?)');
   }
 });
 </script>
